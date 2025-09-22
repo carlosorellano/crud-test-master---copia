@@ -1,0 +1,42 @@
+<main>
+  <div>
+    <h1>{{ title() }}</h1>
+    <button (click)="openCreateDialog()">Crear Post</button><hr>
+  
+    <!-- Formulario para crear un nuevo post -->
+    <div *ngIf="creatingPost" >
+      <h2>Nuevo Post</h2>
+      <label >Título</label><br />
+      <input  [(ngModel)]="newPost.title" placeholder="Título" /><br />
+      <label >Contenido</label><br />
+      <textarea  [(ngModel)]="newPost.body" placeholder="Contenido" ></textarea><br />
+      <button (click)="saveNewPost()">Guardar</button>
+      <button (click)="cancelCreate()">Cancelar</button>
+    </div>
+
+    <!-- Formulario para editar un post -->
+    <div *ngIf="selectedPost" >
+      <h2>Editar Post</h2>
+      <label >Título</label><br />
+      <input  [(ngModel)]="selectedPost.title" placeholder="Título"><br />
+      <label >Contenido</label><br />
+      <textarea  [(ngModel)]="selectedPost.body" placeholder="Contenido" ></textarea><br />
+      <button (click)="updatePost()">Guardar</button>
+      <button (click)="selectedPost = null">Cancelar</button>
+    </div>
+
+    <div *ngFor="let p of post">
+      <div  >
+        <h3>{{ p.title }}</h3>
+        <div>
+          <p>{{ p.body }}</p>
+        </div>
+        <div >
+          <button (click)="openEditDialog(p)">Editar</button>
+          <button (click)="deletePost(p.id)">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<router-outlet />
